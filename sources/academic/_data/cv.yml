@@ -1,0 +1,33 @@
+cv:
+  name: 阿澄
+  label: 人文地理学硕士
+  summary: 我用沿途录音和步行访谈，研究人们怎样借助声音辨认地点、记住路线。研究方向为城市声景、声音地理与步行研究。
+  sections:
+    Education:
+      - institution: 听屿大学
+        studyType: 人文地理学硕士
+        date: "2026"
+      - institution: 栖汀学院
+        studyType: 地理科学学士
+        date: "2023"
+    Publications:
+      - title: 公交进站声与乘客的站点辨认
+        date: "2026"
+        publisher: 听屿大学 · 硕士学位论文
+        url: /academic/publications/#公交进站声
+        summary: 去掉报站声，再请常客听七个站点的开门录音，看看哪些声音能帮他们认路。
+      - title: 街巷雨声与步行者的转向判断
+        date: "2025"
+        publisher: 研究手稿
+        url: /academic/publications/#街巷雨声
+        summary: 对照晴天和雨天的步行访谈，记录街坊在哪儿听出了下一个转弯。
+    Skills:
+      - name: 田野调查
+        keywords:
+          - 设计步行访谈路线，做定点录音和现场听记。
+      - name: 音频整理
+        keywords:
+          - 用 Audacity 标记声音的起止时间，按日期、地点和声源归档。
+      - name: 空间制图
+        keywords:
+          - 用 QGIS 叠加步行轨迹与听音点，绘制不同时段的听觉地图。
