@@ -1,0 +1,696 @@
+media:
+  input: uploads
+  output: /uploads
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  - avif
+  rename: safe
+content:
+- name: home
+  label: 首页与快捷入口
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - name: brand
+    label: 首页英文签名
+    type: string
+    description: 用英文名和后缀，中间一个点。例如 cheng.test。全站中文昵称在「学术简历」中统一修改。
+    required: true
+    pattern:
+      regex: ^[A-Za-z0-9-]{1,12}[.][A-Za-z0-9-]{1,8}$
+      message: 请使用 name.site 这样的两段式签名。
+  - name: avatar
+    label: 圆形头像
+    type: image
+    description: 留空使用默认圆钟。
+  - name: heading
+    label: 问候语
+    type: string
+    required: true
+  - name: intro
+    label: 一句话介绍
+    type: text
+    required: true
+    description: 保留 {{name}} 会自动填入全站昵称。
+  - name: more_heading
+    label: 展开后的问候语
+    type: string
+    required: true
+  - name: more_intro
+    label: 展开后的介绍
+    type: text
+    required: true
+  - name: featured_label
+    label: 第六个入口的名称
+    type: string
+    required: true
+    description: 使用不超过四个字的短名称。
+  - name: featured
+    label: 第六个入口的站内地址
+    type: string
+    description: 例如 /share/night-route/ 或 /life/journal/。保存时使用已有页面。
+    required: true
+    pattern: ^/(academic|work|life|share)/([a-zA-Z0-9-]+/)*$
+  - name: quotes
+    label: 首页轮换短句
+    type: object
+    list:
+      min: 1
+      collapsible:
+        collapsed: true
+        summary: '{fields.from}'
+    fields:
+    - name: hitokoto
+      label: 短句
+      type: string
+      required: true
+    - name: from
+      label: 出处
+      type: string
+      required: true
+- name: life
+  label: 生活 · 桌面便笺
+  type: file
+  path: content/life.json
+  format: json
+  fields:
+  - name: brand
+    label: 日记本站名
+    type: string
+    required: true
+    description: 建议使用简短的中英文名称。
+  - name: platform
+    label: 第一张便笺
+    type: reference
+    options:
+      collection: journal
+      value: '{fields.slug}'
+      label: '{fields.title}'
+      search: title
+  - name: window
+    label: 第二张便笺
+    type: reference
+    options:
+      collection: journal
+      value: '{fields.slug}'
+      label: '{fields.title}'
+      search: title
+  - name: lanterns
+    label: 第三张便笺
+    type: reference
+    options:
+      collection: journal
+      value: '{fields.slug}'
+      label: '{fields.title}'
+      search: title
+- name: academic
+  label: 学术简历
+  type: file
+  path: content/academic.json
+  format: json
+  fields:
+  - name: name
+    label: 全站公开昵称
+    type: string
+    description: 这个昵称会显示在主页、学术简历、生活、工作和分享等分区。修改前请确认希望公开。
+    required: true
+  - name: institution
+    label: 院校
+    type: string
+    description: 更新学术主页和简历中第一段教育经历。论文、历史动态和 PDF 保留原始记录。
+    required: true
+  - name: degree
+    label: 学位或专业身份
+    type: string
+    required: true
+  - name: interests
+    label: 研究方向
+    type: string
+    description: 用顿号分开，显示在简历摘要和页面关键词中。
+    required: true
+  - name: portrait
+    label: 学术主页照片
+    type: image
+    description: 选用已获许可的公开图片。上传到 /uploads/，支持 JPG、PNG、WebP、GIF 和 AVIF。
+    required: true
+  - name: portrait_alt
+    label: 照片替代文字
+    type: string
+    description: 请用一句话描述图片，供读屏器或图片加载失败时显示。
+    required: true
+  - name: photo_credit
+    label: 摄影署名
+    type: string
+    description: 更换照片时请同步更新来源和作者。
+    required: true
+  - name: opening
+    label: 自我介绍
+    type: text
+    required: true
+  - name: story
+    label: 研究故事
+    type: text
+    required: true
+  - name: project_note
+    label: 项目介绍
+    type: text
+    description: 接在第一个工作项目的链接之后，原链接与项目名称自动保留。
+    required: true
+  - name: cv_summary
+    label: 简历摘要
+    type: text
+    description: 下方会自动接上研究方向。
+    required: true
+- name: work
+  label: 工作与项目
+  type: file
+  path: content/work.json
+  format: json
+  fields:
+  - name: headline
+    label: 工作页标题
+    type: string
+    required: true
+  - name: intro
+    label: 工作介绍
+    type: text
+    required: true
+  - name: description
+    label: 工作页摘要
+    type: text
+    description: 用于页面描述和分享卡片。
+    required: true
+  - name: methods
+    label: 工作方法
+    type: object
+    fields:
+    - name: title
+      label: 工作方法页面标题
+      type: string
+      required: true
+    - name: intro
+      label: 方法介绍
+      type: text
+      required: true
+    - name: body
+      label: 正文
+      type: object
+      fields:
+      - name: paragraph_1
+        label: 段落 1
+        type: text
+        required: true
+      - name: heading_1
+        label: 小标题 1
+        type: string
+        required: true
+      - name: paragraph_2
+        label: 段落 2
+        type: text
+        required: true
+      - name: heading_2
+        label: 小标题 2
+        type: string
+        required: true
+      - name: paragraph_3
+        label: 段落 3
+        type: text
+        required: true
+  - name: projects
+    label: 项目选集
+    type: object
+    fields:
+    - name: night_bus
+      label: 项目 1 · 夜班车声音地图
+      type: object
+      fields:
+      - name: title
+        label: 项目名称
+        type: string
+        description: 同步项目列表、详情和已有导航。原有网址不变。
+        required: true
+      - name: role
+        label: 工作分工
+        type: string
+        required: true
+      - name: date
+        label: 项目年月
+        type: string
+        description: 请使用年和两位月份，例如 2026.06。
+        required: true
+      - name: summary
+        label: 列表摘要
+        type: text
+        required: true
+      - name: body
+        label: 正文
+        type: object
+        fields:
+        - name: heading_1
+          label: 小标题 1
+          type: string
+          required: true
+        - name: paragraph_1
+          label: 段落 1
+          type: text
+          required: true
+        - name: heading_2
+          label: 小标题 2
+          type: string
+          required: true
+        - name: paragraph_2
+          label: 段落 2
+          type: text
+          required: true
+        - name: paragraph_3
+          label: 段落 3
+          type: text
+          required: true
+        - name: heading_3
+          label: 小标题 3
+          type: string
+          required: true
+        - name: paragraph_4
+          label: 段落 4
+          type: text
+          required: true
+        - name: column_1
+          label: 表头 1
+          type: string
+          required: true
+        - name: column_2
+          label: 表头 2
+          type: string
+          required: true
+        - name: column_3
+          label: 表头 3
+          type: string
+          required: true
+        - name: cell_1
+          label: 第 1 行第 1 列
+          type: text
+          required: true
+        - name: cell_2
+          label: 第 1 行第 2 列
+          type: text
+          required: true
+        - name: cell_3
+          label: 第 1 行第 3 列
+          type: text
+          required: true
+        - name: cell_4
+          label: 第 2 行第 1 列
+          type: text
+          required: true
+        - name: cell_5
+          label: 第 2 行第 2 列
+          type: text
+          required: true
+        - name: cell_6
+          label: 第 2 行第 3 列
+          type: text
+          required: true
+        - name: cell_7
+          label: 第 3 行第 1 列
+          type: text
+          required: true
+        - name: cell_8
+          label: 第 3 行第 2 列
+          type: text
+          required: true
+        - name: cell_9
+          label: 第 3 行第 3 列
+          type: text
+          required: true
+        - name: paragraph_5
+          label: 段落 5
+          type: text
+          required: true
+    - name: street_corner
+      label: 项目 2 · 街角录音档案
+      type: object
+      fields:
+      - name: title
+        label: 项目名称
+        type: string
+        description: 同步项目列表、详情和已有导航。原有网址不变。
+        required: true
+      - name: role
+        label: 工作分工
+        type: string
+        required: true
+      - name: date
+        label: 项目年月
+        type: string
+        description: 请使用年和两位月份，例如 2026.06。
+        required: true
+      - name: summary
+        label: 列表摘要
+        type: text
+        required: true
+      - name: body
+        label: 正文
+        type: object
+        fields:
+        - name: heading_1
+          label: 小标题 1
+          type: string
+          required: true
+        - name: paragraph_1
+          label: 段落 1
+          type: text
+          required: true
+        - name: heading_2
+          label: 小标题 2
+          type: string
+          required: true
+        - name: paragraph_2
+          label: 段落 2
+          type: text
+          required: true
+        - name: paragraph_3
+          label: 段落 3
+          type: text
+          required: true
+        - name: heading_3
+          label: 小标题 3
+          type: string
+          required: true
+        - name: paragraph_4
+          label: 段落 4
+          type: text
+          required: true
+        - name: paragraph_5
+          label: 段落 5
+          type: text
+          required: true
+        - name: paragraph_6
+          label: 段落 6
+          type: text
+          required: true
+    - name: old_station
+      label: 项目 3 · 旧站口述史
+      type: object
+      fields:
+      - name: title
+        label: 项目名称
+        type: string
+        description: 同步项目列表、详情和已有导航。原有网址不变。
+        required: true
+      - name: role
+        label: 工作分工
+        type: string
+        required: true
+      - name: date
+        label: 项目年月
+        type: string
+        description: 请使用年和两位月份，例如 2026.06。
+        required: true
+      - name: summary
+        label: 列表摘要
+        type: text
+        required: true
+      - name: body
+        label: 正文
+        type: object
+        fields:
+        - name: heading_1
+          label: 小标题 1
+          type: string
+          required: true
+        - name: paragraph_1
+          label: 段落 1
+          type: text
+          required: true
+        - name: heading_2
+          label: 小标题 2
+          type: string
+          required: true
+        - name: paragraph_2
+          label: 段落 2
+          type: text
+          required: true
+        - name: paragraph_3
+          label: 段落 3
+          type: text
+          required: true
+        - name: point_1
+          label: 列表项 1
+          type: text
+          required: true
+        - name: point_2
+          label: 列表项 2
+          type: text
+          required: true
+        - name: point_3
+          label: 列表项 3
+          type: text
+          required: true
+        - name: heading_3
+          label: 小标题 3
+          type: string
+          required: true
+        - name: paragraph_4
+          label: 段落 4
+          type: text
+          required: true
+        - name: paragraph_5
+          label: 段落 5
+          type: text
+          required: true
+    - name: river_steps
+      label: 项目 4 · 河岸的十二级台阶
+      type: object
+      fields:
+      - name: title
+        label: 项目名称
+        type: string
+        description: 同步项目列表、详情和已有导航。原有网址不变。
+        required: true
+      - name: role
+        label: 工作分工
+        type: string
+        required: true
+      - name: date
+        label: 项目年月
+        type: string
+        description: 请使用年和两位月份，例如 2026.06。
+        required: true
+      - name: summary
+        label: 列表摘要
+        type: text
+        required: true
+      - name: body
+        label: 正文
+        type: object
+        fields:
+        - name: heading_1
+          label: 小标题 1
+          type: string
+          required: true
+        - name: paragraph_1
+          label: 段落 1
+          type: text
+          required: true
+        - name: heading_2
+          label: 小标题 2
+          type: string
+          required: true
+        - name: paragraph_2
+          label: 段落 2
+          type: text
+          required: true
+        - name: paragraph_3
+          label: 段落 3
+          type: text
+          required: true
+        - name: heading_3
+          label: 小标题 3
+          type: string
+          required: true
+        - name: paragraph_4
+          label: 段落 4
+          type: text
+          required: true
+        - name: paragraph_5
+          label: 段落 5
+          type: text
+          required: true
+- name: journal
+  label: 散步日记
+  type: collection
+  path: content/journal
+  filename: '{fields.slug}.md'
+  view:
+    fields:
+    - title
+    - date
+    - tag
+    primary: title
+    sort:
+    - date
+    - title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: 日记标题
+    type: string
+    required: true
+  - name: slug
+    label: 网址短名
+    type: string
+    required: true
+    description: 用小写英文、数字和短横线。发表后保留此项，旧链接才能继续使用。
+    pattern:
+      regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      message: 可填写 night-walk 或 spring-2027
+  - name: date
+    label: 日记时间
+    type: date
+    required: true
+    options:
+      time: true
+      timezone: Asia/Shanghai
+      format: yyyy-MM-dd'T'HH:mm:ssXXX
+  - name: description
+    label: 摘要
+    type: string
+  - name: tag
+    label: 标签
+    type: string
+    description: 填一个词，例如「站台」。无需井号。
+    pattern: ^[^\s#]+$
+  - name: image
+    label: 首张照片
+    type: image
+    description: 照片会自动放在第一段之后。正文中可再插入其他照片。
+  - name: alt
+    label: 照片说明
+    type: string
+  - name: credit
+    label: 摄影者
+    type: string
+  - name: credit_url
+    label: 照片来源网址
+    type: string
+    pattern: ^https://[^\s]+$
+  - name: license
+    label: 照片许可名称
+    type: string
+  - name: license_url
+    label: 照片许可网址
+    type: string
+    pattern: ^https://[^\s]+$
+  - name: body
+    label: 日记正文
+    type: rich-text
+    required: true
+    description: 可使用段落、小标题、强调、列表、链接和配图。日期与主标题自动生成。请勿粘贴 HTML 或模板代码。
+    options:
+      format: markdown
+  - name: short_title
+    label: 正文短标题
+    type: string
+    description: 建议不超过七个汉字。留空沿用日记标题。
+  - name: subtitle
+    label: 页签和搜索里的副标题
+    type: string
+  - name: link_title
+    label: 连读页的上一篇链接文字
+    type: string
+  - name: lead
+    label: 加在首段前面的引言
+    type: string
+  - name: fictional
+    label: 在文末注明故事为虚构
+    type: boolean
+    default: false
+- name: share-settings
+  label: 分享 · 关于和署名
+  type: file
+  path: content/share.json
+  format: json
+  fields:
+  - name: site
+    type: string
+    label: 站名
+    required: true
+  - name: banner
+    label: 分享区横幅
+    type: image
+    description: 选用媒体库里的 JPG、PNG 或 WebP。留空时使用 Puma 原图。
+  - name: subtitle
+    type: string
+    label: 站名下方的短句
+    required: true
+    description: 保留 {{name}} 可自动跟随个人昵称。
+  - name: title
+    type: string
+    label: 关于页标题
+    required: true
+  - name: intro
+    type: text
+    label: 自我介绍
+    required: true
+    description: 段落之间空一行。{{name}} 随个人昵称变化。
+  - name: bio
+    type: text
+    label: 文章末尾的作者简介
+    required: true
+  - name: description
+    type: text
+    label: 页面摘要
+    required: true
+  - name: note
+    type: string
+    label: 文末说明
+- name: share-posts
+  label: 分享 · 文章
+  type: collection
+  path: content/share
+  subfolders: false
+  filename:
+    template: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    field: create
+  fields:
+  - name: title
+    type: string
+    label: 标题
+    required: true
+  - name: date
+    type: date
+    label: 文章日期
+    required: true
+    options:
+      time: true
+      timezone: Asia/Shanghai
+      format: yyyy-MM-dd'T'HH:mm:ssXXX
+  - name: summary
+    type: text
+    label: 关于页和目录中的简介
+    required: true
+  - name: description
+    type: text
+    label: 搜索摘要
+    description: 留空可沿用简介
+  - name: tags
+    type: string
+    label: 标签
+    list: true
+  - name: body
+    label: 正文
+    type: rich-text
+    required: true
+    description: 用二级标题自动生成目录。可在媒体库上传图片，站内链接从 / 开始。
+    options:
+      format: markdown
+settings:
+  content:
+    merge: true

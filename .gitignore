@@ -6,6 +6,9 @@
 **/resources/_gen/
 **/.cache/
 **/public/
+!/sources/gateway/public/
+!/sources/desktop/public/
+!/sources/journal/src/site/styles/public/
 **/.env
 **/.env.*
 **/__pycache__/
@@ -13,3 +16,7 @@
 /sources/share/db.json
 **/.DS_Store
 **/Thumbs.db
+/_site/
+/sources/journal/.render-*/
+/sources/journal/dist/
+!/docs/styles/public/

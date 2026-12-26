@@ -1,0 +1,64 @@
+{
+  "name": "simone_computer",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "/life/",
+  "dependencies": {
+    "animate.css": "^3.7.2",
+    "eslint-utils": "1.4.1",
+    "howler": "^2.2.1",
+    "husky": "^3.0.2",
+    "immer": "9.0.6",
+    "ini": "^1.3.6",
+    "is-svg": "^4.2.2",
+    "jquery": "^3.4.1",
+    "lodash": "^4.17.21",
+    "lodash.template": "^4.5.0",
+    "node-forge": "^1.3.0",
+    "node-notifier": "^8.0.1",
+    "react": "^16.8.6",
+    "react-dev-utils": "^11.0.4",
+    "react-dom": "^16.8.6",
+    "react-draggable": "^3.3.0",
+    "react-fast-marquee": "^1.3.1",
+    "react-helmet": "^5.2.1",
+    "react-player": "^2.9.0",
+    "react-router-dom": "^5.0.1",
+    "react-scripts": "3.0.1",
+    "react-tilt": "^0.1.4",
+    "react-typist": "^2.0.5",
+    "react95": "^2.0.0",
+    "sockjs": "^0.3.20",
+    "ssri": "^8.0.1",
+    "styled-components": "^4.3.2",
+    "y18n": "^4.0.1"
+  },
+  "scripts": {
+    "build": "react-scripts build"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "babel-core": "^6.26.3",
+    "eslint": "^5.16.0",
+    "eslint-config-airbnb-base": "^13.1.0",
+    "eslint-plugin-babel": "^5.3.0",
+    "eslint-plugin-import": "^2.17.3",
+    "eslint-plugin-jsx-a11y": "^6.2.1",
+    "eslint-plugin-react": "^7.13.0",
+    "gh-pages": "2.0.1"
+  }
+}
