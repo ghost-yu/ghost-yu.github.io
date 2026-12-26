@@ -1,0 +1,80 @@
+baseURL = "https://ghost-yu.github.io/life/"
+title = "阿澄的散步日记"
+copyright = "阿澄"
+theme = "hugo-theme-stack-4.0.4"
+themesDir = "../../.scratch/life-native/themes"
+resourceDir = "../../.scratch/life-native/resources"
+publishDir = "../../docs/life"
+defaultContentLanguage = "zh"
+locale = "zh-CN"
+hasCJKLanguage = true
+disableKinds = ["section", "taxonomy", "term", "rss"]
+
+[pagination]
+disableAliases = true
+
+[permalinks.page]
+  post = "/:slug/"
+
+[params]
+  mainSections = ["post"]
+
+[params.sidebar]
+  subtitle = "天黑以后，带着相机去听街上的声音。"
+  avatar = ""
+
+[params.footer]
+  customText = "阿澄和日记里的故事均为虚构示例。"
+
+[params.colorScheme]
+  default = "dark"
+  toggle = true
+
+[params.dateFormat]
+  published = "2006 年 1 月 2 日"
+
+[params.article]
+  readingTime = false
+  toc = false
+
+[params.article.license]
+  enabled = true
+  default = "虚构示例"
+
+[params.comments]
+  enabled = false
+
+[params.imageProcessing.content]
+  enabled = true
+  widths = [480, 800, 1280, 1600, 2400]
+
+# Hugo 给菜单里的站内路径加上 /life/ 前缀。上一级是主站与其他分区。
+[[menus.main]]
+  name = "首页"
+  url = "/../"
+  weight = 1
+  params = {icon = "home"}
+
+[[menus.main]]
+  name = "学术简历"
+  url = "/../academic/"
+  weight = 2
+  params = {icon = "user"}
+
+[[menus.main]]
+  name = "生活"
+  pageRef = "/"
+  weight = 3
+  params = {icon = "infinity"}
+
+[[menus.main]]
+  name = "工作"
+  url = "/../work/"
+  weight = 4
+  params = {icon = "archives"}
+
+[[menus.main]]
+  name = "分享"
+  url = "/../share/"
+  weight = 5
+  params = {icon = "link"}

@@ -1,0 +1,50 @@
+baseURL: https://ghost-yu.github.io/academic/
+title: 学术简历
+theme: [hugo-website, PaperMod]
+themesDir: ../../.scratch/academic-native/themes
+resourceDir: ../../.scratch/academic-native/resources
+publishDir: ../../docs/academic
+defaultContentLanguage: zh
+locale: zh-CN
+hasCJKLanguage: true
+
+# 单页直接占用分区根路径。使用模板的文章页，保留导航栏和明暗切换。
+disableKinds: [home, section, taxonomy, term, rss, sitemap, "404"]
+
+# Hugo 的菜单路径以分区为起点，返回上一级即可进入总首页。
+menus:
+  main:
+    - name: 首页
+      url: /../
+      weight: 1
+    - name: 生活
+      url: /../life/
+      weight: 3
+    - name: 工作
+      url: /../work/
+      weight: 4
+    - name: 分享
+      url: /../share/
+      weight: 5
+
+params:
+  author: 阿澄
+  label:
+    text: 学术简历
+  defaultTheme: light
+  disableThemeToggle: false
+  profileMode:
+    enabled: false
+  hideMeta: true
+  disableAnchoredHeadings: true
+  comments: false
+  math: false
+  footer:
+    hideCopyright: true
+    text: "[回到首页](/)"
+  assets:
+    disableScrollBarStyle: true
+    favicon: /academic/favicon.ico
+    favicon16x16: /academic/favicon-16x16.png
+    favicon32x32: /academic/favicon-32x32.png
+    apple_touch_icon: /academic/apple-touch-icon.png

@@ -1,0 +1,24 @@
+{
+  "name": "acheng-share",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prebuild": "copyfiles -u 1 node_modules/hexo/LICENSE node_modules/hexo-theme-stellar/LICENSE node_modules/hexo-theme-stellar/legal/THIRD-PARTY-NOTICES.md node_modules/vanilla-lazyload/LICENSE node_modules/vanilla-lazyload/dist/lazyload.min.js source/vendor",
+    "build": "hexo generate",
+    "doctor": "hexo stellar doctor",
+    "clean": "hexo clean"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "copyfiles": "2.4.1",
+    "hexo": "8.1.2",
+    "hexo-generator-index": "4.0.0",
+    "hexo-renderer-ejs": "2.0.0",
+    "hexo-renderer-marked": "7.0.1",
+    "hexo-renderer-stylus": "3.0.1",
+    "hexo-theme-stellar": "2.0.0",
+    "vanilla-lazyload": "19.1.3"
+  }
+}

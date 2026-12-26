@@ -1,0 +1,58 @@
+# Derived from Victoria Drake's exampleSite/config.toml (Apache-2.0).
+# Changes cover local paths, language, metadata and the four link targets and labels.
+disableKinds = ["taxonomy", "term", "rss", "sitemap", "404"]
+staticDir = ["static", "../../.scratch/orig-sam/exampleSite/static"]
+baseurl                  = "https://ghost-yu.github.io/"           # Your domain name
+locale             = "zh-CN"
+defaultContentLanguage   = "zh-cn"
+title                    = "阿澄的个人主页 · 虚构示例"
+theme                    = "github.com/victoriadrake/hugo-theme-sam"    # pull in theme as hugo module 
+# theme                  = "sam"                      # install theme locally (git clone or submodule)
+[markup.highlight]
+    style = "monokai"
+
+# [services.googleAnalytics]
+#     ID = "G-XXXXXXXXXX"
+
+[params]
+    dateform             = "Mon Jan 02, 2006"
+    dateformfull         = "Mon Jan 2 2006 15:04:05 EST"
+    favicon              = "sam.ico"
+    homepage             = "main"                           # What to call the home page link, link will not be rendered if empty
+    footerText           = "Call me Sam, a theme for Hugo."
+
+# Metadata for Open Graph and Twitter
+    description          = "阿澄的学术简历、生活、工作和分享。人物、经历和项目均为虚构示例。"               # Max 160 characters show in search results
+    images               = ["background.png"]                       # Image that shows on Twitter cards and Open Graph links to the site
+    title                = "阿澄的个人主页 · 虚构示例"
+    # rss                = ""
+
+[[params.videoBackground.sources]]
+    source  = "/sample_video.mp4"
+    type    = "video/mp4"
+[params.videoBackground]
+    poster = "/background.png"
+    overlay = "rgba(0, 0, 0, 0.4)" # optional
+
+[[params.mainMenu]]
+    link = "/academic/"
+    text = "学术简历"
+
+[[params.mainMenu]]
+    link = "/life/"
+    text = "生活"
+
+[[params.mainMenu]]
+    link = "/work/"
+    text = "工作"
+
+[[params.mainMenu]]
+    link = "/share/"
+    text = "分享"
+
+[imaging.jpeg]
+    quality = 75
+[imaging.webp]
+    quality = 75
+[imaging.avif]
+    quality = 75

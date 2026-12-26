@@ -1,0 +1,20 @@
+title: 阿澄的分享
+author: 阿澄
+description: 走夜路时听见的声音，坐车时拍下的照片，还有口袋里带回来的纸车票。虚构示例。
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://ghost-yu.github.io/share/
+root: /share/
+public_dir: ../../docs/share
+permalink: :title/
+date_format: YYYY年M月D日
+updated_option: date
+theme: stellar
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+syntax_highlighter: ''
+skip_render:
+  - 'credits.md'
+  - 'vendor/**'

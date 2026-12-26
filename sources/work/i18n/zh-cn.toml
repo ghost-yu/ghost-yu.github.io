@@ -1,0 +1,36 @@
+[portfolio_navigation]
+other = "站点导航"
+[portfolio_filter_projects]
+other = "筛选项目"
+[portfolio_filter_status]
+other = "“{{ .Filter }}”共 {{ .Count }} 个项目"
+[portfolio_view_post]
+other = "查看项目"
+[portfolio_preview]
+other = "预览"
+[portfolio_close_dialog]
+other = "关闭"
+[portfolio_previous_slide]
+other = "上一张"
+[portfolio_next_slide]
+other = "下一张"
+[tags]
+other = "项目标签"
+[docs_navigation]
+other = "项目导航"
+[docs_breadcrumb]
+other = "当前位置"
+[docs_skip_content]
+other = "跳到正文"
+[docs_dark_mode]
+other = "深色模式"
+[docs_on_this_page]
+other = "本文目录"
+[docs_page_navigation]
+other = "翻页"
+[docs_overview]
+other = "工作方法"
+[docs_previous]
+other = "上一篇"
+[docs_next]
+other = "下一篇"

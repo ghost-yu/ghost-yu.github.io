@@ -1,0 +1,41 @@
+section:
+  id: projects
+  name: 项目选集
+  enable: true
+  weight: 1
+
+buttons:
+  - {name: 全部, filter: all}
+  - {name: 录音, filter: 录音}
+  - {name: 摄影, filter: 摄影}
+  - {name: 口述史, filter: 口述史}
+
+projects:
+  - name: 夜班车声音地图
+    role: 随车录音、路线编排
+    timeline: "2026.06"
+    tags: [录音, 声音地图]
+    summary: 我跟了三趟末班车，把沿线七站的开门声剪在一起。车门打开的几秒钟，能听出车开到了哪儿吗？
+    url: /projects/night-bus/
+    target: self
+  - name: 街角录音档案
+    role: 定点采录、档案整理
+    timeline: "2025.11"
+    tags: [录音, 摄影]
+    summary: 同一个街角，早上是卷帘门，下午是手推车。我把清晨、午后和傍晚的录音，配上从同一位置拍下的照片。
+    url: /projects/street-corner/
+    target: self
+  - name: 旧站口述史
+    role: 访谈、文字编辑
+    timeline: "2025.04"
+    tags: [口述史, 录音]
+    summary: 老站拆掉以后，谁还记得候车室的钟挂在哪儿？我请三位常去车站的人各画一张图，留下了三种说法。
+    url: /projects/old-station/
+    target: self
+  - name: 河岸的十二级台阶
+    role: 摄影、折页设计
+    timeline: "2024.09"
+    tags: [摄影, 手工书]
+    summary: 夏天水涨，最下面的几级台阶就不见了。我在同一处桥栏边记了八个星期，把七张照片和一格空白排成一张长折页。
+    url: /projects/river-steps/
+    target: self

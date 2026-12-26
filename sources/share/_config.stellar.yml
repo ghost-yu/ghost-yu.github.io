@@ -1,0 +1,103 @@
+topbar:
+  enabled: true
+  widgets: [spacer, menu]
+  brand:
+    name: 阿澄 · 首页
+    href: /../
+  menu:
+    - id: academic
+      title: 学术简历
+      icon: default:profile
+      url: /../academic/
+    - id: life
+      title: 生活
+      icon: default:notebook
+      url: /../life/
+    - id: work
+      title: 工作
+      icon: default:monitor
+      url: /../work/
+    - id: post
+      title: 分享
+      icon: default:documents
+      url: /
+leftbar:
+  enabled: false
+  menu: []
+  brand:
+    search: false
+rightbar:
+  enabled: false
+footer:
+  content: |
+    [首页](/)　[学术简历](/academic/)　[生活](/life/)　[工作](/work/)　[分享](/share/)
+
+    阿澄的笔记 · 虚构示例
+
+profiles:
+  blog_index:
+    path: /
+    listing_nav:
+      enabled: false
+  settings:
+    about:
+      items:
+        - key: 博客框架
+          value: Hexo {hexo.version}
+        - key: 主题
+          value: Stellar {theme.version}
+  error:
+    image: null
+
+article:
+  style: story
+  paragraph_indent: never
+  banner:
+    background: false
+  listing:
+    pinned_layout: flat
+    card_layout: classic
+  footer:
+    license: false
+    share: []
+    show_tags: false
+
+appearance:
+  preset: minimal
+  color_scheme: light
+  backgrounds:
+    leftbar:
+      type: none
+  code_block:
+    highlight_stylesheet: null
+
+search:
+  provider: null
+fallbacks:
+  cover: https://ghost-yu.github.io/background.png
+comments:
+  provider: null
+features:
+  partial_navigation:
+    enabled: false
+  image_optimization:
+    enabled: false
+  lazy_loading:
+    js: /vendor/vanilla-lazyload/dist/lazyload.min.js
+    auto_aspect_ratio: false
+  lightbox:
+    enabled: false
+  link_prefetch:
+    enabled: false
+  reveal:
+    enabled: false
+  card_hover:
+    spotlight: false
+    tilt: false
+services:
+  site_info:
+    provider: null
+  rating:
+    provider: null
+  vote:
+    provider: null

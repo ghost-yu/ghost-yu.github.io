@@ -1,0 +1,12 @@
+* text=auto
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.jpg -text
+*.png -text
+*.ico -text
+*.mp4 -text
+docs/** -text
+sources/home/static/licenses/** -text

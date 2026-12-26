@@ -1,0 +1,15 @@
+/.scratch/
+/output/
+/tmp/
+**/node_modules/
+**/.hugo_build.lock
+**/resources/_gen/
+**/.cache/
+**/public/
+**/.env
+**/.env.*
+**/__pycache__/
+/sources/share/source/vendor/
+/sources/share/db.json
+**/.DS_Store
+**/Thumbs.db
