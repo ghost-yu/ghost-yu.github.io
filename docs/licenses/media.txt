@@ -27,6 +27,15 @@ https://unsplash.com/photos/Kncw0pLGKzY
 照片采用 Unsplash License。
 https://unsplash.com/license
 
+河岸的十二级台阶 · Road to Nowhere · Todd Huffman, 2007
+https://www.flickr.com/photos/oddwick/523041471/
+https://commons.wikimedia.org/wiki/File:Road_to_Nowhere_%28523041471%29.jpg
+CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
+媒体库保留原文件。磁带房间会生成缩略图，封面按版面裁切显示。
+
+工作区的磁带房间采用 Erol Çelik 的 bmo-portfolio，许可见 /work/licenses/bmo-portfolio.txt。
+海边手记采用 Umut Bayraktar 的 Personal-Website，许可与剪影来源见 /work/credits/umutxyp.txt 和 /work/credits/silhouettes.txt。
+
 生活区桌面原作 Simone Marzulli，详细许可见 /life/licenses/credits.txt。
 代码采用 MIT，作者自制的图标与动态图标采用 CC BY-NC-SA 4.0。
 日记本使用 Obsidian Digital Garden 和 iB Writer，另行实现了以 Feifun 截图为参考的复古窗口与阅读交互。

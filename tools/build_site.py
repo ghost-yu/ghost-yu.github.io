@@ -16,6 +16,7 @@ from markdown_it import MarkdownIt
 
 import render_journal
 import render_sections
+import render_work
 import render_share
 
 
@@ -194,6 +195,9 @@ def build(root, destination):
 
         def skip_generated(path, names):
             directory = Path(path).relative_to(root / "docs").as_posix()
+            if directory == ".":
+                # The legacy Toha export remains available as source, not as live pages.
+                return {"work"}
             if directory in {"life/" + slug for slug in SLOTS}:
                 return {"index.html"}
             if directory == "img":
@@ -202,8 +206,9 @@ def build(root, destination):
 
         shutil.copytree(root / "docs", site, ignore=skip_generated)
         copy_media(root, site)
-        render_sections.render(root, site)
         owner = settings(root, "academic")["name"].strip()
+        titles = render_work.render(root, site, owner)
+        render_sections.render(root, site, titles)
         render_share.render(root, site)
         entries = render_journal.render(root, site)
         homepage(root, site, owner)

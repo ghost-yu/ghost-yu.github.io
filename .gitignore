@@ -20,3 +20,12 @@
 /sources/journal/.render-*/
 /sources/journal/dist/
 !/docs/styles/public/
+!/sources/work-room/public/
+!/sources/work-sea/public/
+/sources/work-room/dist/
+/sources/work-room/.astro/
+/sources/work-room/src/assets/work/
+/sources/work-room/src/content/cassettes/
+/sources/work-room/src/content/logbook/
+/sources/work-room/src/content/certificates/
+/sources/work-room/src/content/profile/

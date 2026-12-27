@@ -10,3 +10,5 @@
 *.mp4 -text
 docs/** -text
 sources/home/static/licenses/** -text
+sources/work-room/** text=auto eol=lf
+sources/work-sea/** text=auto eol=lf

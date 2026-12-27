@@ -1,0 +1,68 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+const entry = await getEntry('profile', 'me');
+if (!entry) throw new Error('src/content/profile/profile.json must contain an entry with id "me"');
+const p = entry.data;
+---
+<div id="board-view" class="overlay" hidden role="dialog" aria-modal="true" aria-label="公告板">
+  <div class="cork">
+    <button class="paper polaroid" data-board-item="photo" type="button">
+      <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={240} /> : <span class="polaroid-empty">?</span>}</span>
+      <span class="polaroid-cap">{p.name}</span>
+    </button>
+    <button class="paper index-card" data-board-item="about" type="button">
+      <strong><T v={ui.about} /></strong>
+      <span class="clamp"><T v={p.about} /></span>
+    </button>
+    <button class="paper biz-card" data-board-item="contact" type="button">
+      <strong><T v={ui.contact} /></strong>
+      <span>首页 · 学术</span>
+      <span>生活 · 分享</span>
+      <span>工作方法</span>
+    </button>
+    {p.plans && (
+      <button class="paper todo-note" data-board-item="todo" type="button">
+        <strong><T v={ui.todo} /></strong>
+        <ul>{p.plans.slice(0, 3).map((x) => <li class={x.done ? 'done' : ''}><T v={x} /></li>)}</ul>
+      </button>
+    )}
+    <a class="paper cv-paper" href="/academic/cv/"><strong><T v={ui.cv} /></strong></a>
+    <button id="board-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+  </div>
+</div>
+
+<div id="board-item-view" class="overlay" hidden role="dialog" aria-modal="true">
+  <div id="board-item-body" class="paper-big"></div>
+  <button id="board-item-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+</div>
+
+<template data-board-content="photo">
+  <div class="polaroid big">
+    <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={400} /> : <span class="polaroid-empty">?</span>}</span>
+    <span class="polaroid-cap">{p.name}</span>
+  </div>
+</template>
+<template data-board-content="about">
+  <article class="index-card big"><h2><T v={ui.about} /></h2><p><T v={p.about} /></p></article>
+</template>
+<template data-board-content="contact">
+  <article class="biz-card big">
+    <h2><T v={ui.contact} /></h2>
+    <ul>
+      <li><a href="/">首页</a></li>
+      <li><a href="/academic/">学术</a></li>
+      <li><a href="/life/">生活</a></li>
+      <li><a href="/share/">分享</a></li>
+      <li><a href="/work/projects/">工作方法</a></li>
+    </ul>
+  </article>
+</template>
+<template data-board-content="todo">
+  <article class="todo-note big">
+    <h2><T v={ui.todo} /></h2>
+    <ul>{(p.plans ?? []).map((x) => <li class={x.done ? 'done' : ''}><span aria-hidden="true">{x.done ? '☑' : '☐'}</span> <T v={x} /></li>)}</ul>
+  </article>
+</template>

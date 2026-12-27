@@ -1,8 +1,4 @@
-"""Populate the existing academic and work templates without serializing the DOM.
-
-Call render(repo_root, staging_site) on a fresh copy of the static site.  The
-only editorial inputs are content/academic.json and content/work.json.
-"""
+"""Populate al-folio templates, including names of linked work projects."""
 import json
 import re
 from html import escape
@@ -11,7 +7,6 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 
-PROJECTS = ("night-bus", "street-corner", "old-station", "river-steps")
 PORTRAIT = "/academic/assets/img/platform.jpg"
 ACADEMIC = {
     "name": "阿澄",
@@ -58,58 +53,6 @@ def _portrait(url):
         raise ValueError("头像地址含不允许的路径片段。")
 
 
-def _body(soup):
-    """Extract editable leaf text in order. Retain links and fixed table markup."""
-    counts, fields = {}, {}
-    for item in soup.select(".docs-prose h2, .docs-prose p, .docs-prose li, .docs-prose th, .docs-prose td"):
-        if item.find(True):
-            continue
-        kind = {"h2": "heading", "p": "paragraph", "li": "point",
-                "th": "column", "td": "cell"}[item.name]
-        counts[kind] = counts.get(kind, 0) + 1
-        fields[f"{kind}_{counts[kind]}"] = item.get_text(strip=True)
-    if not fields:
-        raise ValueError("找不到原工作页正文。")
-    return fields
-
-
-def _work_defaults(pages):
-    """The deployed templates are the source of the original working copy."""
-    page = BeautifulSoup(pages["work/index.html"], "html.parser")
-    methods = BeautifulSoup(pages["work/projects/index.html"], "html.parser")
-    initial = {
-        "headline": page.select_one(".hero-title").get_text(strip=True),
-        "intro": page.select_one(".hero-summary").get_text(strip=True),
-        "description": page.select_one("meta[name=description]")["content"],
-        "methods": {
-            "title": methods.select_one("main h1").get_text(strip=True),
-            "intro": methods.select_one("main article > p").get_text(strip=True),
-            "body": _body(methods),
-        },
-        "projects": {},
-    }
-    for slug in PROJECTS:
-        link = page.select_one(f'.project-title a[href="/work/projects/{slug}/"]')
-        card = link.find_parent("article")
-        detail = BeautifulSoup(pages[f"work/projects/{slug}/index.html"], "html.parser")
-        item = {
-            "title": link.get_text(strip=True),
-            "role": card.select_one(".project-meta").get_text(" ", strip=True).split(" · ")[0],
-            "date": card.select_one(".project-meta .mono").get_text(strip=True),
-            "summary": card.select_one(".project-summary").get_text(strip=True),
-            "body": _body(detail),
-        }
-        if detail.select_one("main h1").get_text(strip=True) != item["title"]:
-            raise ValueError(f"项目卡片与详情模板不一致：{slug}")
-        initial["projects"][slug.replace("-", "_")] = item
-    return initial
-
-
-def _subtitle(item):
-    year, month = item["date"].split(".")
-    return f"{year} 年 {int(month)} 月 · {item['role']} · 虚构示例"
-
-
 def _profile(academic):
     return f" · {academic['institution']} · {academic['degree']}（虚构示例）"
 
@@ -121,10 +64,6 @@ def _summary(academic):
 def _description(academic, cv=False):
     research = "" if cv else f"研究方向为{academic['interests']}。"
     return f"{academic['name']}的学术简历。{research}人物、院校与研究成果均为虚构示例。"
-
-
-def _personal(text, name):
-    return name + text[2:] if text.startswith("阿澄的") else text
 
 
 def _rewrite(raw, changes):
@@ -197,46 +136,10 @@ def _academic_page(raw, key, a, titles):
     return _rewrite(raw, edits)
 
 
-def _work_page(raw, key, old, work, name, titles):
-    edits = {}
-    collection = name + "的工作集"
-    _visible(edits, "阿澄 · 工作", name + " · 工作")
-    _visible(edits, "阿澄的工作集", collection)
-    _meta(edits, "阿澄的工作集", collection)
-    for before, after in titles.items():
-        _visible(edits, before, after)
-    if key == "work/index.html":
-        _visible(edits, old["headline"], work["headline"])
-        _visible(edits, old["intro"], _personal(work["intro"], name))
-        _meta(edits, old["description"], _personal(work["description"], name))
-        for slug, before in old["projects"].items():
-            after = work["projects"][slug]
-            _visible(edits, before["summary"], after["summary"])
-            _visible(edits, before["date"], after["date"])
-            edits[">" + before["role"] + " &#183; <"] = ">" + escape(after["role"]) + " &#183; <"
-    else:
-        if key == "work/projects/index.html":
-            before, after = old["methods"], work["methods"]
-            prev, lead = before["intro"], _personal(after["intro"], name)
-        else:
-            slug = key.split("/")[2].replace("-", "_")
-            before, after = old["projects"][slug], work["projects"][slug]
-            prev, lead = _subtitle(before), _subtitle(after)
-        _visible(edits, before["title"], after["title"])
-        _visible(edits, before["title"] + " · 阿澄的工作集", after["title"] + " · " + collection)
-        _meta(edits, before["title"], after["title"])
-        _visible(edits, prev, lead)
-        _meta(edits, prev, lead)
-        for field, text in before["body"].items():
-            _visible(edits, text, after["body"][field])
-    return _rewrite(raw, edits)
-
-
-def render(root: Path, site: Path):
-    """Apply edits to a freshly staged site. Validate both files before writing."""
+def render(root: Path, site: Path, titles: dict):
+    """Apply only the documented edits to the freshly staged academic pages."""
     root, site = Path(root).resolve(), Path(site).resolve()
     academic = json.loads(_read(root / "content/academic.json", root))
-    work = json.loads(_read(root / "content/work.json", root))
     _validate(academic, ACADEMIC, "academic")
     _portrait(academic["portrait"])
     # Keep al-folio's responsive sources while the media library copy is still identical.
@@ -245,21 +148,12 @@ def render(root: Path, site: Path):
         if current.is_file() and current.read_bytes() == (site / PORTRAIT[1:]).read_bytes():
             academic["portrait"] = PORTRAIT
     paths = sorted((site / "academic").rglob("index.html"))
-    paths += [site / "work/index.html", site / "work/projects/index.html"]
-    paths += [site / "work/projects" / slug / "index.html" for slug in PROJECTS]
     pages = {p.relative_to(site).as_posix(): _read(p, site) for p in paths}
     if not {"academic/index.html", "academic/cv/index.html"} <= pages.keys():
         raise ValueError("缺少学术主页或 CV 模板。")
-    old = _work_defaults(pages)
-    _validate(work, old, "work")
-    titles = {item["title"]: work["projects"][key]["title"]
-              for key, item in old["projects"].items()}
     results = {}
     for path, raw in pages.items():
-        if path.startswith("academic/"):
-            result = _academic_page(raw, path, academic, titles)
-        else:
-            result = _work_page(raw, path, old, work, academic["name"], titles)
+        result = _academic_page(raw, path, academic, titles)
         if result != raw:
             results[path] = result.encode("utf-8")
     for path, content in results.items():

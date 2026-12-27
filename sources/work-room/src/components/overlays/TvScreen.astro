@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import T from '../T.astro';
+import TapeGallery from './TapeGallery.astro';
+import { ui } from '../../i18n/ui';
+const tapes = await getCollection('cassettes');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const posters = new Map<string, string>();
+for (const t of tapes) {
+  const poster = t.data.media?.video?.poster;
+  if (poster) posters.set(t.id, (await getImage({ src: poster, width: 640, format: 'webp' })).src);
+}
+---
+<div id="tv-view" class="overlay crt" hidden role="dialog" aria-modal="true" aria-labelledby="tv-heading">
+  <div class="crt-bezel">
+    <div class="crt-screen">
+      <div id="tv-body" class="crt-scroll" tabindex="0"></div>
+      <div id="photo-zoom" hidden role="dialog" aria-modal="true" aria-label="照片">
+        <img alt="" />
+        <button class="slide-step" type="button" data-zoom-step="-1" aria-label="上一张">◄</button>
+        <button class="slide-step" type="button" data-zoom-step="1" aria-label="下一张">►</button>
+        <button class="slide-step" type="button" data-zoom-close aria-label="关闭照片">✕</button>
+      </div>
+      <div class="crt-lines" aria-hidden="true"></div>
+      <div class="crt-static" aria-hidden="true"></div>
+    </div>
+    <div class="crt-panel">
+      <button id="tv-close" class="knob" type="button"><span aria-hidden="true">✕</span><span class="knob-label"><T v={ui.close} /></span></button>
+      <button id="tv-lang" class="knob" type="button" aria-label="在海边阅读项目全文"><span aria-hidden="true">◐</span><span class="knob-label">全文</span></button>
+      <div class="crt-grille" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+{tapes.map((t) => {
+  const c = t.data;
+  const project = `${base}projects/${t.id}/`;
+  const demo = c.links?.demo ? new URL(c.links.demo) : null;
+  const href = demo?.origin === Astro.site?.origin && demo?.pathname === project ? demo.pathname : project;
+  return (
+    <template data-tv={t.id}>
+      <header class="tv-head">
+        <h2 id="tv-heading">{c.title}</h2>
+        {c.status === 'in-progress' && <p class="tag-rec">● <T v={ui.inProgress} /></p>}
+      </header>
+      {c.highlight && <p class="tv-highlight">★ <T v={c.highlight} /></p>}
+      <p class="tv-summary"><T v={c.summary} /></p>
+      {c.media?.gallery && <TapeGallery gallery={c.media.gallery} />}
+      <div class="tv-desc">{c.description.en.split('\n\n').map((p) => <p>{p}</p>)}</div>
+      <dl class="tv-meta">
+        <dt><T v={ui.role} /></dt><dd><T v={c.role} /></dd>
+        <dt><T v={ui.date} /></dt><dd>{c.date.replace('/', ' – ')}</dd>
+        <dt><T v={ui.tech} /></dt><dd><ul class="tv-tech">{c.tech.map((x) => <li>{x}</li>)}</ul></dd>
+      </dl>
+      {c.media?.diagram && <Image class="tv-diagram" src={c.media.diagram.image} alt={c.media.diagram.alt.en} loading="lazy" />}
+      {c.media?.video && <video class="tv-video" src={base + c.media.video.src} poster={posters.get(t.id)} controls preload="none" playsinline />}
+      {c.media?.learned && <section class="tv-learned"><h3><T v={ui.learned} /></h3><p><T v={c.media.learned} /></p></section>}
+      <nav class="tv-links">
+        <a href={href} data-read>► 阅读全文</a>
+      </nav>
+    </template>
+  );
+})}

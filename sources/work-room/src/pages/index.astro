@@ -1,0 +1,87 @@
+---
+import '@fontsource/vt323';
+import '@fontsource/caveat/700.css';
+import '@fontsource/press-start-2p';
+import '@fontsource/courier-prime';
+import '@fontsource/courier-prime/700.css';
+import '../styles/room.css';
+import '../styles/crt.css';
+import Room from '../components/scene/Room.astro';
+import Hologram from '../components/overlays/Hologram.astro';
+import TvScreen from '../components/overlays/TvScreen.astro';
+import BoardView from '../components/overlays/BoardView.astro';
+import DrawerView from '../components/overlays/DrawerView.astro';
+import RadioPrompt from '../components/overlays/RadioPrompt.astro';
+import T from '../components/T.astro';
+import { ui } from '../i18n/ui';
+import { getCollection, getEntry } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const siteUrl = new URL(base, Astro.site).href;
+const me = (await getEntry('profile', 'me'))!.data;
+const title = `${me.name}的工作室`;
+const description = me.about.en;
+const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <link rel="canonical" href={siteUrl} />
+    <meta name="theme-color" content="#3b2a20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript><style>#project-index { position: static; width: auto; height: auto; clip: auto; margin: 24px; padding: 16px; background: #fbf3cf; overflow: visible; }</style></noscript>
+    <script is:inline>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        try {
+          if (params.get('view') === 'room') {
+            localStorage.setItem('work.view', 'room');
+          } else if (
+            !params.has('tape') &&
+            performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
+            localStorage.getItem('work.view') === 'sea'
+          ) {
+            location.replace('/work/sea/');
+            return;
+          }
+          if (localStorage.getItem('portfolio.hinted')) document.documentElement.classList.add('hinted');
+        } catch {}
+        // Hide the resting pose until the intro animation takes over (no flash of the end state).
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !params.has('tape')) {
+          document.documentElement.classList.add('intro-pending');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1 class="sr">{title}</h1>
+      <noscript>
+        <nav id="project-index" aria-label="全部作品">
+          <a href="/">首页</a> · <a href={base + 'sea/'}>海边手记</a> · <a href={base + 'projects/'}>工作方法</a>
+          <ul>
+            {tapes.map((t) => <li><a href={`${base}projects/${t.id}/`}>{t.data.title}</a></li>)}
+          </ul>
+        </nav>
+      </noscript>
+      <Room />
+    </main>
+    <footer class="fan-note"><T v={ui.fanNote} /></footer>
+    <Hologram />
+    <TvScreen />
+    <BoardView />
+    <DrawerView />
+    <RadioPrompt />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

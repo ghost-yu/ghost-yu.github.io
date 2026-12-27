@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+const tapes = await getCollection('cassettes');
+// The preview has a fixed play button. Only shorten this copy, never the TV content.
+const excerpt = (text: string, limit: number) => {
+  const chars = Array.from(text);
+  return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : text;
+};
+---
+<div id="holo-backdrop" class="overlay" hidden>
+  <section id="hologram" role="dialog" aria-modal="true" aria-labelledby="holo-title">
+    <div class="holo-beam" aria-hidden="true"></div>
+    <button id="holo-close" class="holo-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+    <div id="holo-body"></div>
+    <button id="holo-play" class="holo-play" type="button"><T v={ui.play} /></button>
+  </section>
+</div>
+
+{tapes.map((t) => (
+  <template data-holo={t.id}>
+    <h2 id="holo-title" class="holo-title" aria-label={t.data.title}>{excerpt(t.data.title, 24)}</h2>
+    {t.data.status === 'in-progress' && <p class="tag-rec">● <T v={ui.inProgress} /></p>}
+    <p class="holo-summary">{excerpt(t.data.summary.en, 64).match(/.{1,12}/gsu)?.map((part) => <>{part}<wbr /></>)}</p>
+    <ul class="holo-tech">{t.data.tech.slice(0, 3).map((x) => <li>{excerpt(x, 8)}</li>)}</ul>
+  </template>
+))}
